@@ -5,7 +5,7 @@ namespace Empleados.Application.DTOs;
 public class EmpleadoRequestDto : IValidatableObject
 {
     [Required(ErrorMessage = "El nombre es obligatorio.")]
-    [StringLength(100, MinimumLength = 2, ErrorMessage = "El nombre debe tener entre 2 y 100 caracteres.")]
+    [StringLength(120, MinimumLength = 2, ErrorMessage = "El nombre debe tener entre 2 y 120 caracteres.")]
     public string Nombre { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "El teléfono es obligatorio.")]
@@ -13,7 +13,7 @@ public class EmpleadoRequestDto : IValidatableObject
     public string Telefono { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "El puesto es obligatorio.")]
-    [StringLength(100, ErrorMessage = "El puesto no puede tener más de 100 caracteres.")]
+    [StringLength(80, ErrorMessage = "El puesto no puede tener más de 80 caracteres.")]
     public string Puesto { get; set; } = string.Empty;
 
     public DateTime FechaIngreso { get; set; }

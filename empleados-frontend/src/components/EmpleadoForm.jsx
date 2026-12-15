@@ -32,7 +32,7 @@ export default function EmpleadoForm({ empleado, onGuardar, onCancelar, guardand
 
       <label>
         Nombre
-        <input name="nombre" value={datos.nombre} onChange={cambiar} required maxLength={100} />
+        <input name="nombre" value={datos.nombre} onChange={cambiar} required maxLength={120} />
       </label>
 
       <label>
@@ -50,7 +50,7 @@ export default function EmpleadoForm({ empleado, onGuardar, onCancelar, guardand
 
       <label>
         Puesto
-        <input name="puesto" value={datos.puesto} onChange={cambiar} required maxLength={100} />
+        <input name="puesto" value={datos.puesto} onChange={cambiar} required maxLength={80} />
       </label>
 
       <label>

@@ -13,9 +13,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         {
             e.ToTable("Empleados");
             e.HasKey(x => x.Id);
-            e.Property(x => x.Nombre).HasMaxLength(100).IsRequired();
+            e.Property(x => x.Nombre).HasMaxLength(120).IsRequired();
             e.Property(x => x.Telefono).HasMaxLength(20).IsRequired();
-            e.Property(x => x.Puesto).HasMaxLength(100).IsRequired();
+            e.Property(x => x.Puesto).HasMaxLength(80).IsRequired();
             e.Property(x => x.FechaIngreso).HasColumnType("date");
         });
     }
