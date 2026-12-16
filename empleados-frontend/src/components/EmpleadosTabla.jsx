@@ -3,9 +3,13 @@ function formatearFecha(iso) {
   return `${dia}/${mes}/${anio}`;
 }
 
-export default function EmpleadosTabla({ empleados, onEditar, onEliminar }) {
+export default function EmpleadosTabla({ empleados, hayBusqueda, onEditar, onEliminar }) {
   if (empleados.length === 0) {
-    return <p className="vacio">Aún no hay empleados registrados.</p>;
+    return (
+      <p className="vacio">
+        {hayBusqueda ? 'Ningún empleado coincide con la búsqueda.' : 'Aún no hay empleados registrados.'}
+      </p>
+    );
   }
 
   return (
@@ -23,17 +27,15 @@ export default function EmpleadosTabla({ empleados, onEditar, onEliminar }) {
       <tbody>
         {empleados.map((empleado) => (
           <tr key={empleado.id}>
-            <td>{empleado.id}</td>
-            <td>{empleado.nombre}</td>
+            <td className="id">{empleado.id}</td>
+            <td className="nombre">{empleado.nombre}</td>
             <td>{empleado.telefono}</td>
-            <td>{empleado.puesto}</td>
+            <td><span className="etiqueta">{empleado.puesto}</span></td>
             <td>{formatearFecha(empleado.fechaIngreso)}</td>
             <td>
               <div className="acciones">
-                <button onClick={() => onEditar(empleado)}>Editar</button>
-                <button className="peligro" onClick={() => onEliminar(empleado)}>
-                  Eliminar
-                </button>
+                <button className="secundario" onClick={() => onEditar(empleado)}>Editar</button>
+                <button className="peligro" onClick={() => onEliminar(empleado)}>Eliminar</button>
               </div>
             </td>
           </tr>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   obtenerEmpleados,
   crearEmpleado,
@@ -7,12 +7,17 @@ import {
 } from './api/empleadosApi';
 import EmpleadoForm from './components/EmpleadoForm';
 import EmpleadosTabla from './components/EmpleadosTabla';
+import Buscador from './components/Buscador';
 import './App.css';
 
 function describirError(error) {
   if (error.errores) return Object.values(error.errores).flat().join(' ');
   if (error instanceof TypeError) return 'No se pudo conectar con la API. ¿Está corriendo?';
   return error.message;
+}
+
+function normalizar(texto) {
+  return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
 export default function App() {
@@ -22,6 +27,7 @@ export default function App() {
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState(null);
   const [mensaje, setMensaje] = useState(null);
+  const [busqueda, setBusqueda] = useState('');
 
   useEffect(() => {
     obtenerEmpleados()
@@ -29,6 +35,22 @@ export default function App() {
       .catch((e) => setError(describirError(e)))
       .finally(() => setCargando(false));
   }, []);
+
+  // El mensaje de éxito se oculta solo después de 3 segundos
+  useEffect(() => {
+    if (!mensaje) return;
+    const temporizador = setTimeout(() => setMensaje(null), 3000);
+    return () => clearTimeout(temporizador);
+  }, [mensaje]);
+
+  // Filtra en el navegador por nombre o puesto, sin importar acentos ni mayúsculas
+  const empleadosFiltrados = useMemo(() => {
+    const termino = normalizar(busqueda.trim());
+    if (!termino) return empleados;
+    return empleados.filter(
+      (e) => normalizar(e.nombre).includes(termino) || normalizar(e.puesto).includes(termino)
+    );
+  }, [empleados, busqueda]);
 
   async function recargar() {
     setEmpleados(await obtenerEmpleados());
@@ -80,35 +102,67 @@ export default function App() {
   }
 
   return (
-    <main className="contenedor">
-      <header>
-        <h1>Gestión de empleados</h1>
-        <p>CRUD con ASP.NET Core, SQL Server y React</p>
+    <div className="pagina">
+      <header className="encabezado">
+        <div className="encabezado-contenido">
+          <div>
+            <h1>Gestión de empleados</h1>
+            <p>ASP.NET Core · SQL Server · React</p>
+          </div>
+          <div className="contador">
+            <span className="contador-numero">{empleados.length}</span>
+            <span className="contador-texto">
+              {empleados.length === 1 ? 'empleado' : 'empleados'}
+            </span>
+          </div>
+        </div>
       </header>
 
-      {error && <div className="alerta error">{error}</div>}
-      {mensaje && !error && <div className="alerta exito">{mensaje}</div>}
+      <main className="contenedor">
+        {error && (
+          <div className="alerta error" role="alert">
+            <span>{error}</span>
+            <button className="cerrar" onClick={() => setError(null)} aria-label="Cerrar">×</button>
+          </div>
+        )}
+        {mensaje && !error && <div className="alerta exito" role="status">✓ {mensaje}</div>}
 
-      <section className="grid">
-        <EmpleadoForm
-          key={editando?.id ?? 'nuevo'}
-          empleado={editando}
-          onGuardar={guardar}
-          onCancelar={() => setEditando(null)}
-          guardando={guardando}
-        />
-        <div className="tabla">
-          {cargando ? (
-            <p>Cargando...</p>
-          ) : (
-            <EmpleadosTabla
-              empleados={empleados}
-              onEditar={empezarEdicion}
-              onEliminar={eliminar}
+        <section className="grid">
+          <div className="tarjeta">
+            <EmpleadoForm
+              key={editando?.id ?? 'nuevo'}
+              empleado={editando}
+              onGuardar={guardar}
+              onCancelar={() => setEditando(null)}
+              guardando={guardando}
             />
-          )}
-        </div>
-      </section>
-    </main>
+          </div>
+
+          <div className="tarjeta">
+            <div className="tarjeta-encabezado">
+              <h2>Empleados registrados</h2>
+              <Buscador valor={busqueda} onCambiar={setBusqueda} />
+            </div>
+            <div className="tabla">
+              {cargando ? (
+                <p className="vacio">Cargando...</p>
+              ) : (
+                <EmpleadosTabla
+                  empleados={empleadosFiltrados}
+                  hayBusqueda={busqueda.trim() !== ''}
+                  onEditar={empezarEdicion}
+                  onEliminar={eliminar}
+                />
+              )}
+            </div>
+            {!cargando && busqueda.trim() !== '' && (
+              <p className="resultado-busqueda">
+                Mostrando {empleadosFiltrados.length} de {empleados.length}
+              </p>
+            )}
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }
