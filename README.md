@@ -30,7 +30,7 @@ EmpleadosApp/
 ├── Empleados.Application/     DTOs, validaciones, interfaces y el servicio con la lógica de negocio.
 ├── Empleados.Infrastructure/  AppDbContext, repositorio y migraciones de EF Core.
 ├── Empleados.Api/             Controller REST, middleware de errores y configuración (Program.cs).
-├── empleados-frontend/        Aplicación React (Vite): tabla, formulario y eliminación con confirmación.
+├── empleados-frontend/        Aplicación React (Vite): tabla con buscador, contador de empleados, formulario, mensajes de éxito/error y eliminación con confirmación. Diseño responsivo.
 ├── database/                  Script SQL y respaldo .bak de la base de datos.
 └── Empleados.slnx             Solución de .NET.
 ```
