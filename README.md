@@ -208,3 +208,21 @@ Abre http://localhost:5173.
 | Crear con fecha de ingreso futura | 400, "La fecha de ingreso no puede ser futura." |
 | Consultar, actualizar o eliminar un Id inexistente | 404, "No existe un empleado con Id ..." |
 | Base de datos apagada | 500 con mensaje genérico (el detalle queda en el log de la API) |
+
+cat >> README.md <<'EOF'
+
+---
+
+## Pruebas unitarias
+
+El proyecto `Empleados.Application.Tests` (xUnit) contiene 17 pruebas:
+
+- **EmpleadoServiceTests**: crear, listar, actualizar y eliminar, incluyendo los casos de Id inexistente. Usa un repositorio falso en memoria (`RepositorioEmpleadosEnMemoria`), por lo que no necesita base de datos.
+- **EmpleadoRequestDtoTests**: campos obligatorios, teléfono de 10 dígitos, longitud del puesto y fecha de ingreso vacía o futura.
+
+Para ejecutarlas, desde la raíz de la solución:
+
+```bash
+dotnet test
+```
+EOF
