@@ -10,9 +10,9 @@ Autor: Luis Adrián Castro Govea
 
 | Componente | Versión |
 |---|---|
-| .NET SDK | 11.0.101 (proyectos `net11.0`) |
+| .NET SDK | 10 o superior (proyectos `net10.0`, LTS) |
 | Backend | ASP.NET Core Web API con controllers |
-| Acceso a datos | Entity Framework Core 11 (proveedor SQL Server) |
+| Acceso a datos | Entity Framework Core 10 (proveedor SQL Server) |
 | Base de datos | SQL Server 2022 (Developer), ejecutado en Docker |
 | Node.js | 22.19.0 |
 | Frontend | React 19.3.1 con Vite 8.4.4 |
@@ -96,7 +96,7 @@ Reglas de validación:
 
 ## Requisitos previos
 
-- [.NET SDK 11](https://dotnet.microsoft.com/download)
+- [.NET SDK 10 o superior](https://dotnet.microsoft.com/download)
 - [Node.js 22](https://nodejs.org/) (incluye npm)
 - SQL Server 2019 o superior (instalado localmente o en Docker)
 - Opcional: herramienta de EF Core, `dotnet tool install --global dotnet-ef`
@@ -209,7 +209,7 @@ Abre http://localhost:5173.
 | Consultar, actualizar o eliminar un Id inexistente | 404, "No existe un empleado con Id ..." |
 | Base de datos apagada | 500 con mensaje genérico (el detalle queda en el log de la API) |
 
-cat >> README.md <<'EOF'
+
 
 ---
 
@@ -225,4 +225,3 @@ Para ejecutarlas, desde la raíz de la solución:
 ```bash
 dotnet test
 ```
-EOF
